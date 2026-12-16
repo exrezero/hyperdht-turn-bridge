@@ -1,5 +1,9 @@
 # hyperdht-turn-bridge
 
+[![CI](https://github.com/exrezero/hyperdht-turn-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/exrezero/hyperdht-turn-bridge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](package.json)
+
 Experimental Node.js transport that carries UDP packets — including
 HyperDHT/UDX-style socket messages and reliable stream packets — through a
 TURN allocation reached over TCP or TLS-over-TCP.
@@ -59,7 +63,7 @@ is built into the package.
 This repository has not been published to npm yet. For local development:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/exrezero/hyperdht-turn-bridge.git
 cd hyperdht-turn-bridge
 npm test
 ```
@@ -210,6 +214,20 @@ Tests are offline and cover STUN framing/address codecs, configuration
 validation, UDX packet/SACK encoding, reliable-receiver ordering, and
 loopback stream behavior. Live TURN and HyperDHT checks require your own
 credentials and network access and are intentionally not part of CI.
+
+## Roadmap
+
+- [ ] Publish the first tagged release and npm package once the API settles
+- [ ] ChannelData bindings to reduce per-packet overhead
+- [ ] Short-lived TURN credential renewal helpers
+- [ ] More interoperability tests against public TURN servers and HyperDHT versions
+- [ ] IPv6 relay verification against real TURN deployments
+
+## Maintainer
+
+Maintained by [@exrezero](https://github.com/exrezero). Issues and pull
+requests are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md). For security
+reports, see [`SECURITY.md`](SECURITY.md).
 
 ## License
 
